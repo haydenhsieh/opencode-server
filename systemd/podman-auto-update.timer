@@ -1,2 +1,8 @@
+[Unit]
+Description=Auto update podman images with AutoUpdate=registry
+
 [Timer]
 OnCalendar=11:30:00
+
+[Install]
+WantedBy=timer.target
