@@ -19,9 +19,9 @@ EnvironmentFile=%h/opencode/secrets/opencode.env
 #Environment=ANTHROPIC_API_KEY
 
 # Replace /path/to/workspace with your actual project path (or %h/... for home-relative).
-Volume=%h/opencode/opencode-data:/root/.local/share/opencode
-Volume=%h/opencode/opencode-config:/root/.config/opencode
-Volume=%h/opencode/workspace:/workspace
+Volume=%h/opencode/opencode-data:/root/.local/share/opencode:Z
+Volume=%h/opencode/opencode-config:/root/.config/opencode:Z
+Volume=%h/opencode/workspace:/workspace:Z
 
 Exec=serve --hostname 0.0.0.0 --port 4096
 
