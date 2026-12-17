@@ -8,7 +8,9 @@ Image=ghcr.io/anomalyco/opencode:latest
 ContainerName=opencode
 PublishPort=4096:4096
 WorkingDir=/workspace
-AutoUpdate=registry
+# Disabled since "latest" tag point to 1.19.x
+# Pull 2.25.x, then image tag to retag it as latest instead.
+#AutoUpdate=registry
 
 # In systemd unit files, values are literal (no shell quote stripping).
 # Passing ANTHROPIC_API_KEY without '=' reads it from the systemd manager environment;
@@ -22,11 +24,12 @@ EnvironmentFile=%h/opencode/secrets/opencode.env
 Volume=%h/opencode/opencode-data:/root/.local/share/opencode:Z
 Volume=%h/opencode/opencode-config:/root/.config/opencode:Z
 Volume=%h/opencode/workspace:/workspace:Z
+Volume=%h/opencode/ssh:/root/.ssh:Z
 
 Exec=serve --hostname 0.0.0.0 --port 4096
 
 [Service]
-Restart=always
+Restart=on-failure
 RestartSec=5
 
 [Install]
