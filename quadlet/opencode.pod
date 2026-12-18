@@ -1,0 +1,9 @@
+[Unit]
+Description=OpenCode with Tailscale Pod
+
+[Pod]
+PodName=opencode-pod
+PublishPort=0.0.0.0:4096:4096
+
+[Install]
+WantedBy=default.target

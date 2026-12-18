@@ -1,16 +1,15 @@
 [Unit]
 Description=OpenCode Server
-After=network-online.target
-Wants=network-online.target
+After=opencode-ts.service
+#Wants=network-online.target
 
 [Container]
+Pod=opencode.pod
 Image=ghcr.io/anomalyco/opencode:latest
 ContainerName=opencode
-PublishPort=4096:4096
+#Moved to opencode.pod
+#PublishPort=4096:4096
 WorkingDir=/workspace
-# Disabled since "latest" tag point to 1.19.x
-# Pull 2.25.x, then image tag to retag it as latest instead.
-#AutoUpdate=registry
 
 # In systemd unit files, values are literal (no shell quote stripping).
 # Passing ANTHROPIC_API_KEY without '=' reads it from the systemd manager environment;
@@ -31,6 +30,3 @@ Exec=serve --hostname 0.0.0.0 --port 4096
 [Service]
 Restart=on-failure
 RestartSec=5
-
-[Install]
-WantedBy=default.target
