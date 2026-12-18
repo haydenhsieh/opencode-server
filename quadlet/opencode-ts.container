@@ -1,0 +1,18 @@
+[Unit]
+Description=Tailscale Sidecar for OpenCode
+After=network-online.target
+
+[Container]
+Image=docker.io/tailscale/tailscale:stable
+Pod=opencode.pod
+Environment=TS_HOSTNAME=opencode-ts
+#Environment=TS_AUTHKEY=tskey-auth-你的金鑰
+EnvironmentFile=%h/opencode/secrets/ts.env
+Environment=TS_STATE_DIR=/var/lib/tailscale
+Environment=TS_USERSPACE=true
+Environment=TS_SERVE_CONFIG=/config/serve.json
+Volume=opencode-ts-state:/var/lib/tailscale:Z
+Volume=%h/opencode/ts-config:/config:Z
+
+[Service]
+Restart=on-failure

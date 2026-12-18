@@ -1,0 +1,8 @@
+[Unit]
+Description=OpenCode with Tailscale Pod
+
+[Pod]
+PodName=opencode-pod
+
+[Install]
+WantedBy=default.target
